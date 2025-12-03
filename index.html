@@ -1,0 +1,723 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanLux Milano - Servizi Premium di Pulizia | Milano - Biella</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body { 
+      font-family: 'Montserrat', sans-serif; 
+      background: #ffffff; 
+      color: #2c2c2c;
+      line-height: 1.6;
+    }
+    
+    /* Top Bar */
+    .top-bar {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 10px 0;
+      font-size: 13px;
+    }
+    
+    .top-bar-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+    
+    .contact-info span {
+      margin-right: 20px;
+    }
+    
+    /* Header */
+    header { 
+      background: linear-gradient(135deg, #0f4c81 0%, #1e88e5 100%);
+      color: #fff; 
+      padding: 60px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+      background-size: cover;
+    }
+    
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .subtitle {
+      font-size: 20px;
+      font-weight: 300;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+    
+    .trust-badges {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.15);
+      padding: 10px 20px;
+      border-radius: 50px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .badge i { font-size: 20px; color: #ffd700; }
+    
+    /* Certifications Bar */
+    .certifications {
+      background: #f8f9fa;
+      padding: 25px 20px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .cert-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+    
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #666;
+    }
+    
+    .cert-item i { 
+      color: #0f4c81; 
+      font-size: 24px;
+    }
+    
+    /* Stats Section */
+    .stats {
+      background: #fff;
+      padding: 60px 20px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .stats-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      text-align: center;
+    }
+    
+    .stat-item h3 {
+      font-size: 42px;
+      color: #0f4c81;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    
+    .stat-item p {
+      font-size: 16px;
+      color: #666;
+      font-weight: 500;
+    }
+    
+    /* Services Grid */
+    .services {
+      padding: 80px 20px;
+      background: #ffffff;
+    }
+    
+    .services h2 {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: #1a1a1a;
+      margin-bottom: 50px;
+    }
+    
+    .services-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+    }
+    
+    .service-card {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #0f4c81, #1e88e5);
+    }
+    
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .service-icon {
+      font-size: 48px;
+      color: #0f4c81;
+      margin-bottom: 20px;
+    }
+    
+    .service-card h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #1a1a1a;
+    }
+    
+    .service-card p {
+      color: #666;
+      line-height: 1.8;
+    }
+    
+    /* Gallery */
+    .gallery-section {
+      background: #f8f9fa;
+      padding: 80px 20px;
+    }
+    
+    .gallery-section h2 {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: #1a1a1a;
+      margin-bottom: 50px;
+    }
+    
+    .gallery {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      height: 300px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    /* Testimonials */
+    .testimonials {
+      padding: 80px 20px;
+      background: #fff;
+    }
+    
+    .testimonials h2 {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: #1a1a1a;
+      margin-bottom: 50px;
+    }
+    
+    .testimonials-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+    }
+    
+    .testimonial-card {
+      background: #f8f9fa;
+      padding: 30px;
+      border-radius: 12px;
+      position: relative;
+    }
+    
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-size: 80px;
+      color: #0f4c81;
+      opacity: 0.2;
+      font-family: serif;
+    }
+    
+    .stars {
+      color: #ffd700;
+      margin-bottom: 15px;
+    }
+    
+    .testimonial-text {
+      color: #666;
+      font-style: italic;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+    
+    .testimonial-author {
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+    
+    .testimonial-role {
+      font-size: 14px;
+      color: #999;
+    }
+    
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, #0f4c81 0%, #1e88e5 100%);
+      padding: 80px 20px;
+      text-align: center;
+      color: white;
+    }
+    
+    .cta-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+    
+    .cta-content p {
+      font-size: 20px;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .btn-primary {
+      background: #25d366;
+      color: white;
+      padding: 18px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 20px rgba(37,211,102,0.3);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      padding: 18px 40px;
+      border: 2px solid white;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      background: white;
+      color: #0f4c81;
+    }
+    
+    /* Footer */
+    footer {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 60px 20px 30px;
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    
+    .footer-section h3 {
+      margin-bottom: 20px;
+      color: #fff;
+      font-size: 20px;
+    }
+    
+    .footer-section p, .footer-section ul {
+      color: #999;
+      line-height: 1.8;
+    }
+    
+    .footer-section ul {
+      list-style: none;
+    }
+    
+    .footer-section ul li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-section ul li i {
+      margin-right: 10px;
+      color: #0f4c81;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: #0f4c81;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+    
+    .social-links a:hover {
+      background: #1e88e5;
+      transform: translateY(-3px);
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid #333;
+      color: #666;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .logo { font-size: 36px; }
+      .subtitle { font-size: 16px; }
+      .services-grid, .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+      .stat-item h3 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <div class="top-bar-content">
+    <div class="contact-info">
+      <span><i class="fas fa-phone"></i> +39 02 1234 5678</span>
+      <span><i class="fas fa-envelope"></i> info@cleanluxmilano.it</span>
+    </div>
+    <div>
+      <span><i class="fas fa-clock"></i> Lun-Sab: 07:00 - 20:00</span>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-content">
+    <h1 class="logo">CleanLux Milano</h1>
+    <p class="subtitle">ECCELLENZA ITALIANA NEI SERVIZI DI PULIZIA</p>
+    <div class="trust-badges">
+      <div class="badge">
+        <i class="fas fa-award"></i>
+        <span>Certificati ISO 9001</span>
+      </div>
+      <div class="badge">
+        <i class="fas fa-shield-alt"></i>
+        <span>100% Assicurati</span>
+      </div>
+      <div class="badge">
+        <i class="fas fa-star"></i>
+        <span>+500 Clienti Soddisfatti</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Certifications -->
+<div class="certifications">
+  <div class="cert-content">
+    <div class="cert-item">
+      <i class="fas fa-certificate"></i>
+      <div>
+        <strong>Certificazione Verde</strong><br>
+        Prodotti eco-sostenibili
+      </div>
+    </div>
+    <div class="cert-item">
+      <i class="fas fa-user-shield"></i>
+      <div>
+        <strong>Personale Qualificato</strong><br>
+        Formazione continua
+      </div>
+    </div>
+    <div class="cert-item">
+      <i class="fas fa-handshake"></i>
+      <div>
+        <strong>Garanzia Soddisfazione</strong><br>
+        100% garantito
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats">
+  <div class="stats-container">
+    <div class="stat-item">
+      <h3>15+</h3>
+      <p>Anni di Esperienza</p>
+    </div>
+    <div class="stat-item">
+      <h3>500+</h3>
+      <p>Clienti Soddisfatti</p>
+    </div>
+    <div class="stat-item">
+      <h3>5000+</h3>
+      <p>Servizi Completati</p>
+    </div>
+    <div class="stat-item">
+      <h3>4.9★</h3>
+      <p>Valutazione Media</p>
+    </div>
+  </div>
+</div>
+
+<!-- Services -->
+<section class="services">
+  <h2>I Nostri Servizi Premium</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <i class="fas fa-home service-icon"></i>
+      <h3>Pulizia Residenziale</h3>
+      <p>Servizio completo per appartamenti e ville. Personale discreto e professionale, prodotti di alta qualità certificati.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-building service-icon"></i>
+      <h3>Pulizia Aziendale</h3>
+      <p>Soluzioni personalizzate per uffici, negozi e strutture commerciali. Contratti flessibili e servizio garantito.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-sparkles service-icon"></i>
+      <h3>Pulizia Profonda</h3>
+      <p>Sanificazione completa con tecnologie avanzate. Ideale per allergie e ambienti che richiedono massima igiene.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-truck service-icon"></i>
+      <h3>Post-Trasloco</h3>
+      <p>Pulizia completa per immobili prima o dopo un trasloco. Rendiamo la tua nuova casa perfettamente pulita.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-hard-hat service-icon"></i>
+      <h3>Post-Ristrutturazione</h3>
+      <p>Rimozione professionale di polvere e residui di cantiere. Esperti in pulizie post-lavori di ogni dimensione.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-leaf service-icon"></i>
+      <h3>Pulizia Ecologica</h3>
+      <p>Servizi con prodotti 100% naturali e biodegradabili. Proteggiamo la tua salute e l'ambiente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery-section">
+  <h2>Il Nostro Lavoro Parla da Solo</h2>
+  <div class="gallery">
+    <div class="gallery-item">
+      <img src="https://via.placeholder.com/400x300/1e88e5/ffffff?text=Prima+Dopo+1" alt="Risultato pulizia 1" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://via.placeholder.com/400x300/0f4c81/ffffff?text=Prima+Dopo+2" alt="Risultato pulizia 2" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://via.placeholder.com/400x300/1e88e5/ffffff?text=Prima+Dopo+3" alt="Risultato pulizia 3" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://via.placeholder.com/400x300/0f4c81/ffffff?text=Prima+Dopo+4" alt="Risultato pulizia 4" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://via.placeholder.com/400x300/1e88e5/ffffff?text=Prima+Dopo+5" alt="Risultato pulizia 5" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://via.placeholder.com/400x300/0f4c81/ffffff?text=Prima+Dopo+6" alt="Risultato pulizia 6" />
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <h2>Cosa Dicono i Nostri Clienti</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        "Servizio impeccabile! Professionali, puntuali e attenti ad ogni dettaglio. La mia casa non è mai stata così pulita."
+      </p>
+      <div class="testimonial-author">Maria Rossi</div>
+      <div class="testimonial-role">Cliente Residenziale - Milano Centro</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        "Collaboriamo con CleanLux da 3 anni per i nostri uffici. Sempre affidabili e con standard altissimi di pulizia."
+      </p>
+      <div class="testimonial-author">Dr. Giuseppe Verdi</div>
+      <div class="testimonial-role">CEO - Studio Legale Verdi & Associati</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        "Dopo la ristrutturazione del mio appartamento, hanno fatto un lavoro straordinario. Consigliatissimi!"
+      </p>
+      <div class="testimonial-author">Laura Bianchi</div>
+      <div class="testimonial-role">Cliente Post-Ristrutturazione - Biella</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="cta-content">
+    <h2>Richiedi il Tuo Preventivo Gratuito</h2>
+    <p>Rispondiamo in meno di 1 ora • Sopralluogo gratuito • Prezzi trasparenti</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/390212345678" class="btn-primary" target="_blank">
+        <i class="fab fa-whatsapp"></i> Contattaci su WhatsApp
+      </a>
+      <a href="tel:+390212345678" class="btn-secondary">
+        <i class="fas fa-phone"></i> Chiama Ora
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>CleanLux Milano</h3>
+      <p>
+        Leader nei servizi di pulizia professionale a Milano e Biella. 
+        Qualità italiana, standard internazionali.
+      </p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h3>Contatti</h3>
+      <ul>
+        <li><i class="fas fa-map-marker-alt"></i> Via Roma 123, Milano</li>
+        <li><i class="fas fa-phone"></i> +39 02 1234 5678</li>
+        <li><i class="fas fa-envelope"></i> info@cleanluxmilano.it</li>
+        <li><i class="fas fa-clock"></i> Lun-Sab: 07:00 - 20:00</li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h3>Servizi</h3>
+      <ul>
+        <li><i class="fas fa-check"></i> Pulizia Residenziale</li>
+        <li><i class="fas fa-check"></i> Pulizia Aziendale</li>
+        <li><i class="fas fa-check"></i> Sanificazione</li>
+        <li><i class="fas fa-check"></i> Post-Ristrutturazione</li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h3>Certificazioni</h3>
+      <ul>
+        <li><i class="fas fa-certificate"></i> ISO 9001:2015</li>
+        <li><i class="fas fa-shield-alt"></i> Assicurazione RC</li>
+        <li><i class="fas fa-leaf"></i> Certificazione Green</li>
+        <li><i class="fas fa-award"></i> Premio Eccellenza 2024</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 CleanLux Milano - P.IVA 12345678901 - Tutti i diritti riservati | Privacy Policy | Cookie Policy</p>
+  </div>
+</footer>
+
+</body>
+</html>
